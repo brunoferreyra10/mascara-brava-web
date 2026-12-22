@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Máscara Brava</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b0f3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Máscara Brava">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="letras.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:#2b0f3a;color:#fff;font:600 19px/1.25 "Barlow Condensed",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2{font:400 44px/.98 "Bowlby One",Impact,sans-serif;margin:0;text-wrap:balance}h2{font-size:clamp(24px,9vw,34px)}p{margin:0;text-wrap:pretty}
+header{position:fixed;top:0;left:50%;translate:-50% 0;width:min(100%,520px);padding:10px 12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;pointer-events:none}
+#vidas{display:flex;gap:3px}#vidas svg{width:27px;height:30px}#vidas .no{opacity:.25}
+#puntos{font:400 26px/1 "Bowlby One",Impact,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+#ronda{font-size:16px;text-align:center;color:#ffd9e6}
+#mon{position:absolute;left:12px;top:46px}.mon{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}.mon::before{content:'';width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a8 0 22%,#ffc21f 26%);border:2px solid #210a2e;flex:none}
+#ctl{display:flex;gap:6px;justify-content:flex-end}
+button{font:800 21px/1.1 "Barlow Condensed",system-ui,sans-serif;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffe14a;outline-offset:3px}
+#ctl button{pointer-events:auto;width:44px;height:44px;border-radius:12px;background:#51205f;display:grid;place-items:center}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.capa{position:fixed;inset:0;display:none;place-items:center;padding:16px;overflow:auto;background:#2b0f3ab8}
+.capa.si{display:grid}
+.capa>div{width:min(100%,400px);display:grid;gap:14px;text-align:center;animation:entra .28s cubic-bezier(.2,1.3,.4,1)}
+@keyframes entra{from{transform:scale(.88);opacity:0}}
+.ppal{background:#ff2e74;border-radius:16px;min-height:60px;font-size:26px;box-shadow:0 5px 0 #a8093f}
+.ppal:active{transform:translateY(4px);box-shadow:0 1px 0 #a8093f}
+.sec{background:#51205f;border-radius:14px;min-height:50px}
+#inicio{background:linear-gradient(#2b0f3a00 0 46%,#2b0f3af5 60%);place-items:end center;padding-bottom:max(24px,5vh)}
+#inicio h1{font-size:min(9.4vw,46px);white-space:nowrap;text-shadow:0 5px 0 #ff2e74}
+#rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rings button{border-radius:14px;min-height:78px;padding:6px 4px;border:3px solid #210a2e;background:var(--c);display:grid;justify-items:center;align-content:center;gap:2px;font-size:18px;line-height:1.05}#rings img{width:44px;height:44px}#rings .uso{border-color:#ffe14a}#rings .no{background:#3b1a4d;color:#d3b3e0}#rings .no img{filter:brightness(0);opacity:.55}
+#pide,#llenas{font-size:17px;line-height:1.15;color:#ffd9e6}#llenas b{color:#ffe14a}#llenas:empty{display:none}#pide b{color:#ffe14a}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tres button{padding:0 4px;font-size:19px}
+.arma{background:#51205f;border:3px solid #51205f;border-radius:18px;padding:10px;display:grid;grid-template-columns:64px 1fr;gap:8px 12px;text-align:left;font-size:17px;line-height:1.15}.arma.uso{border-color:#ffe14a}.arma>canvas{width:64px;height:64px;border-radius:14px;background:#ff2e74}.arma.no>canvas{background:#3b1a4d;filter:grayscale(1);opacity:.7}.arma b{display:block;font-size:21px}.arma .niv{display:flex;gap:5px;margin:4px 0 5px}.arma .niv i{width:30px;height:8px;border-radius:4px;background:#1c0828}.arma .niv .si{background:#ffc21f}.arma small{display:block;font-size:16px;color:#e3c9ee;margin-top:4px}.arma .bts{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.arma button{min-height:46px;border-radius:12px;background:#1c0828;font-size:19px;display:flex;align-items:center;justify-content:center;gap:7px}.arma .puede{background:#ff2e74}.arma button:disabled{color:#ffe14a;opacity:1;cursor:default}
+.est{display:flex;justify-content:center;gap:2px}.est svg{width:17px;height:17px;fill:#1c0828;stroke:#1c0828;stroke-width:3;stroke-linejoin:round;paint-order:stroke}.est .si{fill:#ffd23c}
+#difs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#difs button{min-height:48px;border-radius:14px;background:#51205f;border:3px solid #51205f;font-size:18px;line-height:1;display:grid;place-content:center;gap:3px;padding:3px}#difs .uso{border-color:#ffe14a}#difs .no{background:#3b1a4d;border-color:#3b1a4d;color:#b78fc9}
+@media(max-height:720px){#rings img,#record{display:none}#rings button{min-height:58px}#inicio>div{gap:10px}#inicio{padding-bottom:16px}}
+.sube{display:grid;grid-template-columns:1.75fr 1fr;gap:10px}#bReto{border-radius:16px;background:#ffd23c;color:#2b0f3a;font-size:19px;line-height:1.05;padding:4px 6px;box-shadow:0 6px 0 #c98a00}#bReto small{display:block;font-size:15px;margin-top:2px}#bReto.hecho{background:#17938f;color:#fff;box-shadow:0 6px 0 #0c5b58}
+#rVs{display:flex;justify-content:center;align-items:center;gap:6px}#rVs img{width:52px;height:52px}#rVs img:last-child{width:84px;height:84px}
+.dato{background:#51205f;border-radius:18px;padding:11px 12px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;text-align:left;font-size:17px;line-height:1.15}.dato b{display:block;font-size:20px;color:#ffe14a}.dato svg{width:44px;height:44px;padding:8px;border-radius:12px;background:#ff2e74}
+#rSem{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#rSem span{display:grid;justify-items:center;gap:3px;border-radius:12px;padding:7px 0;background:#3b1a4d;color:#d3b3e0;font-size:16px;line-height:1}#rSem .si{background:#17938f;color:#fff}#rSem .hoy{outline:3px solid #ffe14a}
+#fin{padding:0;background:#2b0f3a;overflow:hidden}#fin canvas{position:absolute;inset:0;width:100%;height:100%}
+#fin>main{position:relative;width:min(100%,432px);height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(26px,4vh) 16px max(20px,3vh);text-align:center}
+#fT{font-size:clamp(30px,10.500vw,46px);line-height:1;text-shadow:0 5px 0 #210a2e}#fS{font-size:21px;margin-top:10px}#fA{display:grid;gap:11px}#fA p{font-size:21px;line-height:1.2;text-wrap:balance}#fA p b{color:#ffe14a}#fA .mon{vertical-align:bottom;font-size:1em}#fA .mon::before{width:1em;height:1em}
+#fA .nom{font:400 28px/1.05 "Bowlby One",Impact,sans-serif}#fA .ppal{min-height:62px}#fA .oro{background:#ffd23c;color:#2b0f3a;box-shadow:0 6px 0 #c98a00}#fA .txt{background:none;min-height:44px;color:#ffd9e6}
+#fA #total{font:400 50px/1 "Bowlby One",Impact,sans-serif;justify-content:center}#fA .li{display:flex;justify-content:space-between;padding:6px 14px;font-size:20px;border-radius:12px;background:#210a2ecc}
+.col{display:flex;justify-content:center;gap:8px;align-items:center}.col i{width:38px;height:12px;border-radius:6px;background:#210a2e}.col .si{background:#ffd23c}
+@media(prefers-reduced-motion:no-preference){.entra{animation:sube .4s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--d,0)*1s)}}@keyframes sube{from{transform:translateY(26px) scale(.9);opacity:0}}
+@media(max-height:700px){#fin>main{padding-top:20px}#fA{gap:8px}#fA p,#fS{font-size:19px}#fA .nom{font-size:24px}#fA .li{padding:4px 14px;font-size:18px}#fA #total{font-size:40px}#fA .ppal{min-height:56px}}
+#nuevo{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;text-align:left;background:#51205f;border-radius:16px;padding:8px 12px 8px 8px;font-size:18px;line-height:1.15}#nuevo:empty{display:none}#nuevo img{width:64px;height:64px}#nuevo b{display:block;font-size:20px;color:#ffe14a}
+#cartas{display:grid;gap:10px}
+.carta{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;text-align:left;background:#fff6e0;color:#2b0f3a;border-radius:18px;padding:12px;min-height:84px;box-shadow:0 5px 0 #e2b84f}
+.carta:active{transform:translateY(4px);box-shadow:0 1px 0 #e2b84f}
+.carta svg{width:58px;height:58px;background:#ff2e74;color:#fff;border-radius:13px;padding:12px}
+.carta b{display:block;font-size:23px}.carta span{font-weight:600;font-size:18px;line-height:1.15}
+#vidas img{width:33px;height:33px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos button{padding:0 6px}
+.barra{height:14px;border-radius:7px;background:#1c0828;overflow:hidden}.barra i{display:block;height:100%;border-radius:7px;background:#ffc21f;transition:width .7s}
+.lista{display:grid;gap:8px;text-align:left}.fila{background:#51205f;border-radius:14px;padding:10px 12px;display:grid;gap:7px}.fila p{display:flex;justify-content:space-between;gap:10px;font-size:18px;line-height:1.15}.fila .mon{flex:none}
+.fila.ok{background:#a8093f}.fila small{font-size:16px;color:#e3c9ee}
+#meta{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;text-align:left;background:#51205f;border-radius:16px;padding:8px 12px 8px 8px;font-size:18px;line-height:1.15;width:100%}#meta img{width:62px;height:62px}#meta svg{width:58px;height:58px;padding:11px;border-radius:14px;background:#ff2e74}#meta b{display:block;font-size:20px}#meta .barra{margin-top:6px}#fin #meta canvas{position:static;width:62px;height:62px;border-radius:14px;background:#ff2e74}
+#meta .pago{display:inline-flex;align-items:center;gap:8px;margin-top:7px;background:#ffd23c;color:#2b0f3a;border-radius:11px;padding:6px 14px;font-size:21px;font-weight:800;box-shadow:0 4px 0 #c98a00}#meta .pago .mon{font-size:21px}#meta.compra{border:3px solid #ffd23c;padding:8px 9px 11px 6px}#meta.compra:active .pago{transform:translateY(3px);box-shadow:0 1px 0 #c98a00}
+@media(prefers-reduced-motion:no-preference){#meta.compra .pago{animation:late2 .55s 1.4s infinite alternate}}@keyframes late2{to{transform:scale(1.06)}}.aca{outline:4px solid #ffe14a;outline-offset:3px}
+#ropero{display:grid;grid-template-columns:1fr 1fr;gap:10px}.traje{background:#51205f;border:3px solid #51205f;border-radius:18px;padding:8px 8px 10px;display:grid;gap:5px;justify-items:center;align-content:start;font-weight:600;font-size:17px;line-height:1.12}.traje b{font-size:21px}.traje canvas{width:92px;height:112px;border-radius:12px;background:#26b8aa}.traje.no canvas{background:#3b1a4d}.traje.uso{border-color:#ffe14a}.traje em{font-style:normal;font-weight:800;font-size:18px;margin-top:auto;border-radius:10px;padding:5px 10px;background:#1c0828;width:100%;display:flex;justify-content:center}.traje.listo em{background:#ff2e74}
+#vest>div,#retos>div{align-self:start}.tope{position:sticky;top:-16px;z-index:1;background:#2b0f3a;margin:-16px -8px 0;padding:14px 8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.capa.lleno{background:#2b0f3a}
+#avisos{position:fixed;left:0;right:0;top:96px;display:grid;justify-items:center;gap:6px;pointer-events:none}#avisos div{background:#ffe14a;color:#210a2e;font-weight:800;border:3px solid #210a2e;border-radius:13px;padding:6px 14px;font-size:18px;animation:entra .3s}
+#bolsa{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:none;justify-content:center;gap:14px;pointer-events:none}
+#bolsa.si{display:flex}
+#bolsa button{pointer-events:auto;position:relative;width:136px;height:62px;border-radius:18px;border:3px solid #210a2e;background:var(--c);display:flex;align-items:center;justify-content:center;gap:7px;font-size:20px;touch-action:none;box-shadow:inset 0 -6px 0 #0003,inset 0 3px 0 #ffffff59}
+#bolsa.tres{gap:7px}#bolsa.tres button{width:32vw;max-width:136px;font-size:16px;gap:3px;padding:6px}
+#bolsa button:active{transform:scale(.93)}
+#bolsa button:disabled{background:#3b1a4d;border:3px dashed #6f4584;box-shadow:none;color:#b78fc9;font-size:16px;opacity:1;cursor:default}
+#bolsa button:not(.ya){filter:saturate(.55) brightness(.8);height:54px;align-self:center}#bolsa .ya{animation:late .42s infinite alternate}@keyframes late{to{transform:scale(1.09);box-shadow:0 0 0 5px #ffe14a}}
+#activo{position:fixed;left:50%;translate:-50% 0;top:60px;display:flex;gap:6px;pointer-events:none}#activo span{background:#210a2e;border-radius:9px;padding:3px 10px;font-weight:800;font-size:18px;color:#ffe14a}
+@media(prefers-reduced-motion:reduce){#bolsa .ya{animation:none;outline:4px solid #ffe14a}}
+@media(prefers-reduced-motion:reduce){.capa>div{animation:none}}
+#video{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:24px;background:#e9edf3;color:#1d2530;text-align:center}#video.si{display:grid}#video>div{width:min(100%,360px);display:grid;gap:16px;justify-items:center}#video p{font-size:21px}#video small{font-size:17px;color:#4a5563}#vN{font:800 64px/1 "Barlow Condensed",system-ui,sans-serif}#video .barra{width:100%;background:#c4ccd8}#video .barra i{background:#2b6de0;transition:none}#video button{width:100%;min-height:56px;border-radius:14px;background:#2b6de0;color:#fff}#video #vNo{background:none;color:#4a5563;font-size:19px}
+#fA .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}#fA .par .ppal{font-size:23px;line-height:1.05;padding:4px 8px}#fA .par small{display:block;font-size:16px}#fA .vid{display:flex;align-items:center;justify-content:center;gap:9px}#fA #bDoble{min-height:50px;font-size:21px;border-radius:14px}#fA #bDoble:disabled{background:#1f5a4a;color:#fff;box-shadow:none;cursor:default}
+#bCofre{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px 4px 8px;border-radius:14px;background:#ffd23c;color:#2b0f3a;font-size:18px;line-height:1.05;text-align:left;box-shadow:0 4px 0 #c98a00}#bCofre img,#bCofre .cof{width:38px;height:34px}#bCofre .mon{font-size:18px}
+#entrada{position:fixed;inset:0;z-index:9;display:none;touch-action:none;transition:opacity .25s}#entrada.si{display:block}#entrada.chau{opacity:0;pointer-events:none}#entrada canvas{position:absolute;inset:0;width:100%;height:100%}
+#entrada h1{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:min(16vw,76px);text-shadow:0 7px 0 #ff2e74}@media(prefers-reduced-motion:no-preference){#entrada h1{animation:sello .3s .42s cubic-bezier(.2,1.6,.4,1) backwards}}@keyframes sello{from{transform:scale(2.2);opacity:0}}
+#guia,#bSaltar{display:none}.guia #vidas,.guia #mon,.guia #puntos,.guia #ronda{display:none!important}.guia #bolsa:not(.hay){display:none}
+.guia #guia{position:fixed;left:50%;translate:-50% 0;top:68px;width:min(92%,380px);display:grid;gap:8px;justify-items:center;background:#210a2e;border:3px solid #ffd23c;border-radius:18px;padding:12px 14px;pointer-events:none;text-align:center}
+#gT{font-size:26px;line-height:1.1;font-weight:800;min-height:29px}#gT b{color:#ffe14a}#gP{display:flex;gap:6px}#gP i{width:30px;height:8px;border-radius:4px;background:#51205f}#gP .si{background:#ffd23c}
+.guia #bSaltar{display:block;pointer-events:auto;justify-self:start;background:#51205f;border-radius:12px;min-height:44px;padding:0 14px;font-size:18px}
+.guia #bolsa button:disabled{display:none}.hay button{animation:late .42s infinite alternate}
+.tres.t2{grid-template-columns:1fr 1fr}.tres.t1{grid-template-columns:1fr}.nuevo{position:relative}.nuevo::after{content:'Nuevo';position:absolute;top:-10px;right:-4px;background:#ffe14a;color:#210a2e;border:2px solid #210a2e;border-radius:9px;padding:1px 7px;font:800 14px/1.2 "Barlow Condensed",system-ui,sans-serif}.sube.solo{grid-template-columns:1fr}
+#album>div{align-self:start}#aTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#aTabs button{min-height:54px;border-radius:14px;background:#51205f;border:3px solid #51205f;font-size:19px;line-height:1.05;padding:3px}#aTabs small{display:block;font-size:16px;color:#e3c9ee}#aTabs .uso{border-color:#ffe14a}
+#aDonde{font-size:18px;line-height:1.2;min-height:44px;display:grid;place-content:center}#aDonde b{color:#ffe14a}
+#figus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;--t:#c77b43}#figus.k1{--t:#aebfd6}#figus.k2{--t:#ffc928}
+.figu{background:#3b1a4d;border:3px dashed #7a4c90;border-radius:14px;padding:6px 5px 8px;display:grid;justify-items:center;align-content:start;gap:4px;font-size:18px;line-height:1.05;min-height:122px}.figu img{width:62px;height:62px}.figu.nunca img{filter:brightness(0);opacity:.55}.figu small{font-size:16px;color:#e3c9ee}.figu .barra{width:88%;height:9px}
+.figu.si{background:var(--t);border:3px solid #fff6e0;color:#210a2e}.figu.si small{color:#210a2e;font-weight:800}.figu:focus-visible,.figu.ve{outline:3px solid #ffe14a;outline-offset:2px}
+.figu.gana{background:#51205f;border:3px solid #ffd23c}.figu.gana .mon{font-size:20px;min-height:62px}.tres.t4{grid-template-columns:repeat(4,1fr);gap:8px}
+.tres .ico{display:grid;justify-items:center;align-content:center;gap:3px;min-height:68px;padding:5px 2px 6px;font-size:16px;line-height:1;color:#f0dcf7}.ico svg{width:42px;height:42px;margin:-2px 0 -1px;fill:none;stroke:#210a2e;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.ico .r{fill:#ffd23c}.ico .o{fill:#ff2e74}.ico .l{stroke:#ffd23c;stroke-width:2.200}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Ring de lucha. Arrastra y suelta para lanzarte."></canvas>
+<header>
+  <button id="bSaltar">Saltar</button><div id="vidas" role="img"></div>
+  <div><div id="puntos">0</div><div id="ronda"></div></div>
+  <div id="mon" class="mon" aria-label="Monedas"></div>
+  <div id="ctl"><button id="bSon" aria-label="Sonido"></button><button id="bPausa" aria-label="Pausa"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</header>
+<div id="guia" role="status"><div id="gT"></div><div id="gP" aria-hidden="true"></div></div>
+<div id="activo"></div>
+<div id="bolsa"></div>
+<div class="capa si" id="inicio"><button id="bCofre"></button><div>
+  <h1>Máscara Brava</h1>
+  <div id="rings" role="group" aria-label="Elige el ring"></div>
+  <div id="difs" role="group" aria-label="Elige la dificultad"></div>
+  <div class="sube"><button class="ppal" id="bJugar">Subir al ring</button><button id="bReto"></button></div>
+  <p id="pide"></p><p id="llenas"></p>
+  <div class="tres"><button class="sec ico" id="bArmas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h9v-4.500c2.500-.8 4-2.700 4-5.500 0-4-2.800-6.500-7-6.500S5.500 5.500 5.500 9v.6C4 9.300 3 10.300 3 11.800c0 2.200 1.700 3.700 4 4.200z" class="r"/><path d="M7 16.500h9M5.500 9.600c2 .3 3 1.400 3 3.200"/></svg>Armas</button><button class="sec ico" id="bVest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c5 0 8 3.200 8 8.500 0 6-3.400 10.500-8 10.500S4 17 4 11c0-5.300 3-8.500 8-8.500z" class="r"/><path d="M6.500 10.500c2 -.6 3.700.1 4.300 2-2 .8-3.800.1-4.300-2zM17.500 10.500c-2-.6-3.700.1-4.300 2 2 .8 3.800.1 4.300-2z" class="o"/><path d="M9.500 17h5M12 2.500v4.500"/></svg>Máscaras</button><button class="sec ico" id="bRetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6.500c0 3.300-2 5.500-5 5.500s-5-2.200-5-5.500z" class="r"/><path d="M7 5H3.500c0 3.500 1.200 5.300 3.800 5.800M17 5h3.500c0 3.500-1.200 5.300-3.800 5.800M12 15v3.500M8 21h8" class="l"/></svg>Desafíos</button><button class="sec ico" id="bAlbum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500c3.300-1.300 6.300-1 9 1 2.700-2 5.700-2.300 9-1v13.500c-3.300-1.300-6.300-1-9 1-2.700-2-5.700-2.300-9-1z" class="r"/><path d="M12 6.500V20"/><path d="M16.500 9l.9 1.900 2 .2-1.500 1.400.4 2-1.800-1-1.800 1 .4-2-1.500-1.400 2-.2z" class="o"/></svg>Álbum</button></div>
+  <p id="record"></p>
+</div></div>
+<div class="capa" id="poder"><div><h2>Elige un poder</h2><p id="pViene"></p><div id="nuevo"></div><div id="cartas"></div></div></div>
+<div class="capa" id="pausa"><div><h2>Pausa</h2><button class="ppal" id="bSeguir">Seguir</button><button class="sec" id="bDejar">Empezar de nuevo</button><button class="sec" id="bComo">Cómo se juega</button></div></div>
+<div class="capa" id="fin"><canvas id="cF" aria-hidden="true"></canvas><main><div><h2 id="fT"></h2><p id="fS"></p></div><span></span><div id="fA"></div></main></div>
+<div class="capa lleno" id="vest"><div><div class="tope"><h2>Máscaras</h2><span class="mon" id="vMon"></span></div><div id="ropero"></div><button class="ppal" id="bCerrarV">Volver</button></div></div>
+<div class="capa lleno" id="reto"><div><h2>Reto del día</h2><p id="rFecha"></p><div id="rVs"></div><div class="dato" id="rRegla"></div><div class="dato" id="rArma"></div><div id="rSem" role="img"></div><p id="rTxt"></p><button class="ppal" id="bPelear">Pelear</button><button class="sec" id="bCerrarD">Volver</button></div></div>
+<div class="capa lleno" id="armas"><div><div class="tope"><h2>Armas</h2><span class="mon" id="aMon"></span></div><p>Llevas una a la vez. Se queda contigo toda la partida.</p><div id="lArmas" class="lista"></div><button class="ppal" id="bCerrarA">Volver</button></div></div>
+<div class="capa lleno" id="retos"><div><div class="tope"><h2>Desafíos</h2><span class="mon" id="rMon"></span></div><p>Cumple uno y aparece otro más difícil.</p><div id="lRetos" class="lista"></div><button class="ppal" id="bCerrarR">Volver</button></div></div>
+<div class="capa lleno" id="album"><div><div class="tope"><h2>Álbum</h2><span id="aCuenta"></span></div><div id="aTabs" role="group" aria-label="Páginas"></div><p id="aDonde" role="status"></p><div id="figus"></div><button class="ppal" id="bCerrarF">Volver</button></div></div>
+<div id="avisos" role="status"></div>
+<div id="video" role="dialog" aria-label="Anuncio de prueba"><div><p><b>Anuncio de prueba</b></p><small>Aquí irá un video real.</small><div id="vN"></div><div class="barra"><i id="vB"></i></div><p>Premio: <b id="vP"></b></p><button id="vOk">Recibir el premio</button><button id="vNo">Salir sin premio</button></div></div>
+<div id="entrada" aria-label="Máscara Brava. Toca para seguir."><canvas></canvas><h1>Máscara Brava</h1></div>
+<script src="combate.js?v=14"></script>
+<script src="premios.js?v=14"></script>
+<script src="sonido.js?v=14"></script>
+<script src="luchadores.js?v=14"></script>
+<script src="dibujo.js?v=14"></script>
+<script src="final.js?v=14"></script>
+<script src="guia.js?v=14"></script>
+<script src="entrada.js?v=14"></script>
+<script src="video.js?v=14"></script>
+<script>
+{
+const P = Premios, L = Luchadores, C = Combate, $ = i => document.getElementById(i), calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let datos = { record: 0, ronda: 0, sonido: true, tuto: 0, abierto: 0, ring: 0, ...P.nuevo() };
+try { Object.assign(datos, JSON.parse(localStorage.lucha1 || '{}')); } catch {}
+datos.reto = { ...P.nuevo().reto, ...datos.reto };
+// ?ring=2&ronda=5 abre una práctica desde ahí: no guarda récord, monedas ni desafíos.
+const PQ = new URLSearchParams(location.search), PRAC = PQ.has('ring') || PQ.has('ronda') ? { anillo: Math.min(2, Math.max(0, (+PQ.get('ring') || 1) - 1)), ronda: Math.min(5, Math.max(1, +PQ.get('ronda') || 1)) - 1, dif: Math.min(3, Math.max(1, +PQ.get('dif') || 1)) - 1 } : null;
+// Quien ya había vencido jefes recibe sus armas y su primera estrella.
+datos.vencidos = Math.max(datos.vencidos, datos.abierto); P.ganarArmas(datos, datos.vencidos);
+datos.estrellas = [0, 1, 2].map(i => Math.max(+datos.estrellas?.[i] || 0, i < datos.vencidos ? 1 : 0)); datos.dif = Math.min(datos.dif, P.difMax(datos, datos.ring)); if (PRAC) datos.dif = PRAC.dif;
+// Quien ya jugaba empieza el álbum con los jefes que venció.
+if (!datos.album) { datos.album = {}; C.RINGS.forEach((r, i) => { if (datos.estrellas[i]) datos.album[r.jefe] = datos.estrellas[i]; }); }
+// Quien ya jugaba no ve la guía y conserva el menú completo.
+if (datos.guia === undefined) { const v = datos.tuto > 0 || datos.record > 0; Object.assign(datos, { guia: +v, peleas: v ? 9 : 0, rebote: +v, abre: v ? { bArmas: 2, bVest: 2, bReto: 2, bRetos: 2 } : {} }); }
+const guardar = () => { if (PRAC) return; try { localStorage.lucha1 = JSON.stringify(datos); } catch {} };
+let s = null, vivo = false, ap = null, lanza = null, ultimo = 0, resto = 0;
+
+const ICO = {
+  aire: 'M12 4v7M9 9c-5 1-6 5-6 10 4 1 6-1 6-4zM15 9c5 1 6 5 6 10-4 1-6-1-6-4z', largo: 'M2 12h18M13 5l7 7-7 7M2 7h5M2 17h5', cuerdas: 'M4 3v18M4 7c8 0 8 10 0 10M21 5l-8 7 8 7',
+  bomba: 'M12 2l2 6 6-3-3 6 6 2-6 2 2 6-6-3-3 5-1-6-6 2 3-6-5-3 6-1-2-6 6 4z', rayo: 'M13 2L5 13h6l-1 9 9-12h-6z', capa: 'M12 2c1 5 7 7 6 13a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-3 2-6 1-10z',
+  plancha: 'M12 3v9M8 9l4 4 4-4M3 17c5-3 13-3 18 0M7 21c3-1 7-1 10 0', foco: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9v6M9 12h6', sombra: 'M8 4a4 4 0 010 8 4 4 0 010-8zM2 21c0-9 12-9 12 0M16 5a4 4 0 010 7M18 14c3 1 4 4 4 7',
+  generoso: 'M4 10h16v11H4zM2 7h20v3H2zM12 7v14M12 7C8 7 6 2 9 2s3 5 3 5 0-5 3-5 1 5-3 5', bolsillo: 'M5 8h14l1 13H4zM8 8c0-7 8-7 8 0M12 12v5M9.500 14.500h5',
+  publico: 'M12 21S3 15 3 9a4.500 4.500 0 019-1 4.500 4.500 0 019 1c0 6-9 12-9 12z', furia: 'M4 8l5 3M20 8l-5 3M7 15h.1M17 15h.1M8 20c3-3 5-3 8 0M12 2v4', vida: 'M12 4v16M4 12h16',
+};
+const ver = id => ['inicio', 'poder', 'pausa', 'fin', 'vest', 'retos', 'armas', 'reto', 'album'].forEach(k => $(k).classList.toggle('si', k === id));
+
+let hudAnt = '', bolsaAnt = '', bolsaN = 0, actAnt = '', usa = -1, turno = '', turnoFin = 0; // turno: el bonus que sale al tocar la pantalla
+function hud() {
+  const tot = Math.max(s.j.hp, s.j.max), k = s.j.hp + '/' + tot; if (k !== hudAnt) { hudAnt = k; $('vidas').innerHTML = Array.from({ length: tot }, (_, i) => `<img alt="" src="${L.cara(s.mascara)}" class="${i < s.j.hp ? '' : 'no'}">`).join(''); $('vidas').setAttribute('aria-label', `${s.j.hp} de ${s.j.max} vidas`); }
+  const b = s.j.bolsa, n = b.length, mejor = ['bomba', 'gigante', 'campana', 'doble'].find(x => b.includes(x) && C.conviene(s, x)), ahora = performance.now();
+  // El aviso dura al menos medio segundo, para que dé tiempo a tocar.
+  if (mejor) { turno = mejor; turnoFin = ahora + 500; } else if (ahora > turnoFin || !b.includes(turno)) turno = '';
+  if (turno && !datos.toca && !s.guia && !PRAC && !s.portada) { datos.toca = 1; avisar('Desliza para pegar. Toca para usar el bonus'); }
+  const iy = b.indexOf(turno), kb = b.join() + iy;
+  if (kb !== bolsaAnt) {
+    bolsaAnt = kb; bolsaN = b.length; $('bolsa').classList.toggle('tres', n > 2);
+    $('bolsa').innerHTML = Array.from({ length: n }, (_, i) => `<button data-i="${i}" class="${i === iy ? 'ya' : ''}" style="--c:${Dibujo.BON[b[i]]}" aria-label="Usar ${C.BONUS[b[i]].nombre}"><svg class="i" viewBox="0 0 24 24"><path d="${Dibujo.ICO[b[i]]}"/></svg>${C.BONUS[b[i]].nombre}</button>`).join('');
+  }
+  $('bolsa').classList.toggle('si', vivo);
+  const act = ['doble', 'gigante'].filter(k => s.j[k] > 0).map(k => `<span>${C.BONUS[k].nombre} ${Math.ceil(s.j[k])}</span>`).join(''); if (act !== actAnt) $('activo').innerHTML = actAnt = act;
+  $('mon').textContent = P.pago(s); $('mon').style.display = s.portada ? 'none' : '';
+  $('puntos').textContent = s.puntos.toLocaleString('es');
+  $('ronda').textContent = vivo || s.fase !== 'pelea' ? `Ronda ${s.ronda + 1} de ${C.rondas(s).length}${s.vuelta ? ', ' + (['', 'Difícil', 'Leyenda'][s.vuelta] || `nivel ${s.vuelta + 1}`) : s.dia ? ', reto' : ''}` : '';
+}
+let cierra = false, figus = [], paginas = [], hechos = [], ganado = {}, volver = 'inicio', doble = 0; // doble: monedas que se pueden duplicar en la pantalla de premio
+const num = n => n.toLocaleString('es');
+function avisar(m) { const d = document.createElement('div'); d.textContent = m; $('avisos').append(d); setTimeout(() => d.remove(), 2600); }
+// Guarda lo ganado cada segundo: si cierras a mitad de la pelea, no lo pierdes.
+function cobrar() {
+  if (PRAC || !s || s.portada || s.guia) return; const l = P.cobrar(datos, s); const dice = t => { if (!cierra) avisar(t); }; for (const a of l) { hechos.push(a); dice(`${a.texto}: +${a.premio} monedas`); Sonido.toca('premio'); }
+  const p = P.pegar(datos, s); figus.push(...p.figus); paginas.push(...p.paginas);
+  if (p.figus.length) { const f = p.figus[0]; dice(p.figus.length > 1 ? `${p.figus.length} figuritas nuevas` : `Figurita de ${P.PAGINAS[f.k].nombre}: ${rival(f.tipo)}`); Sonido.toca('premio'); if (datos.abre.bAlbum === 2) datos.abre.bAlbum = 1; }
+  for (const g of p.paginas) dice(`¡Página de ${g.nombre} completa!`); guardar();
+}
+const rival = t => C.TIPOS[t].nombre || 'Rudo';
+// Álbum: una página por metal y una figurita por rival. Al tocar una, dice en qué ring aparece.
+let pagina = 0;
+function verAlbum() { volver = 'inicio'; const k = P.PAGINAS.findIndex((_, i) => !datos.paginas?.[i]); pagina = k < 0 ? 2 : k; pintarAlbum(); ver('album'); }
+function pintarAlbum() {
+  const l = Object.keys(P.FIGUS), g = P.PAGINAS[pagina], n = P.pegadas(datos, pagina);
+  $('aCuenta').textContent = `${P.PAGINAS.reduce((a, _, k) => a + P.pegadas(datos, k), 0)} de ${l.length * 3}`;
+  $('aTabs').innerHTML = P.PAGINAS.map((x, k) => `<button data-k="${k}" class="${k === pagina ? 'uso' : ''}" aria-pressed="${k === pagina}">${x.nombre}<small>${P.pegadas(datos, k)} de ${l.length}</small></button>`).join('');
+  $('aDonde').innerHTML = n === l.length ? '<span>¡Página completa!</span>' : '<span>Toca un rival para ver dónde aparece.</span>'; $('figus').className = 'k' + pagina;
+  $('figus').innerHTML = l.map(t => { const v = P.vistos(datos, t), m = P.FIGUS[t][pagina], si = v >= m; return `<button class="figu ${si ? 'si' : ''} ${v ? '' : 'nunca'}" data-t="${t}"><img alt="" src="${L.cara(t)}"><span>${v ? rival(t) : 'Sin vencer'}</span>${si ? '<small>Completa</small>' : `<span class="barra"><i style="width:${v / m * 100}%"></i></span><small>${num(v)} de ${num(m)}</small>`}</button>`; }).join('')
+    + `<div class="figu gana">${g.mascara ? `<img alt="" src="${L.cara(g.mascara)}"><span>Máscara Eterna</span>` : `<span class="mon">${num(g.premio)}</span><span>Premio de la página</span>`}<small>${n === l.length ? 'Ganado' : `Faltan ${l.length - n}`}</small></div>`;
+  $('aTabs').querySelectorAll('button').forEach(b => b.onclick = () => { pagina = +b.dataset.k; pintarAlbum(); $('aTabs').children[pagina].focus({ preventScroll: true }); });
+  $('figus').querySelectorAll('button').forEach(b => b.onclick = () => { $('figus').querySelector('.ve')?.classList.remove('ve'); b.classList.add('ve'); const t = b.dataset.t, r = C.RINGS.filter(x => x.rondas.some(y => y[t])).map(x => x.nombre); $('aDonde').innerHTML = `<span><b>${P.vistos(datos, t) ? rival(t) : 'Sin vencer'}</b> aparece en ${r.length > 1 ? r.slice(0, -1).join(', ') + ' y ' + r.at(-1) : r[0]}.</span>`; });
+}
+setInterval(() => { if (vivo) cobrar(); }, 1000);
+// Cuenta la pelea para el premio completo del día, una sola vez. Abandonar en la primera ronda no la gasta.
+function contarPelea(cerrada) { if (PRAC || !s || s.portada || s.guia || s.dia || s.contada || (!cerrada && s.ronda < 1)) return; s.contada = true; P.contar(datos, hoyTexto()); guardar(); }
+const filas = l => l.map(a => `<div class="fila ${a.ok ? 'ok' : ''}"><p><span>${a.texto}</span><span class="mon">${a.premio}</span></p>${a.ok ? '' : `<div class="barra"><i style="width:${a.av / a.meta * 100}%"></i></div><small>${num(a.av)} de ${num(a.meta)}</small>`}</div>`).join('');
+function verRetos() { volver = document.querySelector('.capa.si')?.id || 'inicio'; const l = P.activos(datos); $('lRetos').innerHTML = filas(l) || '<p>Cumpliste todos. No queda nada por demostrar.</p>'; $('rMon').textContent = num(datos.monedas); ver('retos'); }
+function pintarRopero() {
+  $('vMon').textContent = num(datos.monedas);
+  $('ropero').innerHTML = P.MASCARAS.map(m => { const t = datos.mascaras.includes(m.id), u = datos.usa === m.id, l = !t && !m.album && datos.monedas >= m.precio; return `<button class="traje ${u ? 'uso' : ''} ${t ? '' : 'no'} ${l ? 'listo' : ''}" data-id="${m.id}"><canvas width="184" height="224"></canvas><b>${m.nombre}</b><span>${m.texto}</span><em>${u ? 'En uso' : t ? 'Usar' : m.album ? 'Álbum de Oro' : `${l ? 'Comprar&nbsp;' : ''}<span class="mon">${num(m.precio)}</span>`}</em></button>`; }).join('');
+  $('ropero').querySelectorAll('button').forEach(b => { L.retrato(b.querySelector('canvas'), b.dataset.id, b.classList.contains('uso') ? 'carga' : 'anda', 4.5); b.onclick = () => {
+    const id = b.dataset.id, m = P.MASCARAS.find(x => x.id === id);
+    if (datos.mascaras.includes(id)) datos.usa = id; else if (m.album) { avisar('Completa la página de Oro del álbum'); return; } else if (P.comprar(datos, id)) { Sonido.iniciar(datos.sonido); Sonido.toca('premio'); avisar(`¡${m.nombre} es tuya!`); } else { avisar(`Te faltan ${num(m.precio - datos.monedas)} monedas`); return; }
+    guardar(); if (s.portada) s.mascara = datos.usa; pintarRopero(); $('ropero').querySelector(`[data-id="${id}"]`).focus({ preventScroll: true });
+  }; });
+}
+const ICA = { guantes: 'M6 20v-5c-3-2-3-8 0-9 1-3 4-2 5-1 2-2 4-1 5 0 3-1 4 2 4 4 0 4-1 5-3 7v4zM6 17h11M11 5v4M16 5v4', silla: 'M7 3h10v7H7zM7 10l-2 11M17 10l2 11M6 15h12', cadena: 'M9 9L6 12a3.500 3.500 0 005 5l2-2M15 15l3-3a3.500 3.500 0 00-5-5l-2 2M10 14l4-4', cinturon: 'M2 9h5M2 15h5M17 9h5M17 15h5M7 6h10v12H7zM13 8l-3 4h4l-3 4' };
+const icono = id => `<svg class="i" viewBox="0 0 24 24"><path d="${ICA[id]}"/></svg>`, armaDe = id => P.ARMAS.find(a => a.id === id);
+function pintarArmas() {
+  $('aMon').textContent = num(datos.monedas);
+  $('lArmas').innerHTML = P.ARMAS.map(a => {
+    const n = P.nivelArma(datos, a.id), u = datos.arma === a.id && n, falta = !n && a.jefe !== undefined, c = a.precios[n];
+    return `<div class="arma ${u ? 'uso' : ''} ${n ? '' : 'no'}"><canvas width="168" height="168" data-arma="${a.id}" aria-hidden="true"></canvas><div><b>${a.nombre}</b><div class="niv" role="img" aria-label="Nivel ${n} de ${P.NIVELES}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'si' : ''}"></i>`).join('')}</div>${a.textos[Math.max(0, n - 1)]}${n && n < P.NIVELES ? `<small>Nivel ${n + 1}: ${a.textos[n]}</small>` : ''}</div>
+    <div class="bts">${falta ? `<button disabled>Te la da ${C.TIPOS[C.RINGS[a.jefe].jefe].nombre} al vencerlo</button>` : `${n ? `<button data-usa="${a.id}" ${u ? 'disabled' : ''}>${u ? 'En uso' : 'Usar'}</button>` : ''}${n < P.NIVELES ? `<button data-sube="${a.id}" class="${datos.monedas >= c ? 'puede' : ''}">${n ? 'Mejorar' : 'Comprar'} <span class="mon">${num(c)}</span></button>` : ''}`}</div></div>`;
+  }).join('');
+  $('lArmas').querySelectorAll('canvas').forEach(c => Final.dibujar(c, c.dataset.arma));
+  $('lArmas').querySelectorAll('[data-usa]').forEach(b => b.onclick = () => { datos.arma = b.dataset.usa; guardar(); pintarArmas(); });
+  $('lArmas').querySelectorAll('[data-sube]').forEach(b => b.onclick = () => { const id = b.dataset.sube, a = armaDe(id), c = a.precios[P.nivelArma(datos, id)]; if (P.mejorar(datos, id)) { Sonido.iniciar(datos.sonido); Sonido.toca('premio'); avisar(`${a.nombre}: nivel ${datos.armas[id]}`); guardar(); pintarArmas(); } else avisar(`Te faltan ${num(c - datos.monedas)} monedas`); });
+}
+function verArmas() { volver = document.querySelector('.capa.si')?.id || 'inicio'; pintarArmas(); ver('armas'); }
+// Dice qué nivel de arma conviene para el ring elegido.
+function pintarPide() {
+  const r = P.RECOMENDADO[datos.ring][datos.dif], l = P.armaLista(datos), n = l ? l.nivel : 0, t = l ? `Llevas ${armaDe(l.id).nombre}, nivel ${n}.` : '';
+  $('pide').innerHTML = r > n ? `Conviene un <b>arma de nivel ${r}</b>. ${n ? `Llevas nivel ${n}.` : 'No llevas.'}` : t || 'Este ring se puede ganar sin armas.';
+}
+// Solo avisa cuando quedan pocas peleas con premio completo.
+function pintarLlenas() {
+  const n = P.llenas(datos, hoyTexto()), g = P.retoGanado(datos, P.numeroDia());
+  $('llenas').innerHTML = PRAC || n > 2 ? '' : n ? `Hoy te ${n === 1 ? 'queda' : 'quedan'} <b>${n} ${n === 1 ? 'pelea' : 'peleas'}</b> con premio completo.` : g ? 'El ring paga un tercio hasta mañana.' : 'Hoy el ring paga un tercio; el <b>reto</b>, todo.';
+}
+// Reto del día: misma pelea para todos, con arma prestada. Se puede repetir para mejorar los puntos; paga la primera victoria.
+function pintarReto() {
+  const n = P.numeroDia(), x = P.retoDe(n), g = P.retoGanado(datos, n), r = P.racha(datos, n), mejor = P.mejorHoy(datos, n), a = armaDe(x.op.arma.id), hoy = new Date(n * 864e5);
+  $('rFecha').textContent = `${hoy.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}, en ${C.RINGS[x.anillo].nombre}`;
+  $('rVs').innerHTML = [...x.rivales, x.jefe].map(t => `<img alt="${C.TIPOS[t].nombre}" src="${L.cara(t)}">`).join('');
+  $('rRegla').innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M12 3v11M12 19v.1"/></svg><span><b>${x.regla.nombre}</b>${x.regla.texto}</span>`;
+  $('rArma').innerHTML = `${icono(a.id)}<span><b>${a.nombre}, nivel ${x.op.arma.nivel}</b>Prestada, igual para todos. Tu máscara hoy no suma poder.</span>`;
+  const DIA = ['D', 'L', 'M', 'M', 'J', 'V', 'S'], fin = g ? datos.reto.ultimo : n - 1;
+  $('rSem').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(k => { const d = n - k, si = r && d <= fin && d > fin - r; return `<span class="${si ? 'si' : ''} ${k ? '' : 'hoy'}">${DIA[new Date(d * 864e5).getUTCDay()]}<svg class="i" viewBox="0 0 24 24" width="18" height="18"><path d="${si ? 'M5 13l4 4L19 7' : 'M8 12h8'}"/></svg></span>`; }).join('');
+  $('rSem').setAttribute('aria-label', `Racha de ${r} ${r === 1 ? 'día' : 'días'}`);
+  $('rTxt').innerHTML = (g ? `Ganado. Racha de <b>${r} ${r === 1 ? 'día' : 'días'}</b>. Mañana hay otro por <span class="mon">${P.PREMIO_RETO(r + 1)}</span>` : `${r ? `Racha de <b>${r} ${r === 1 ? 'día' : 'días'}</b>. ` : ''}Gana hoy <span class="mon">${P.PREMIO_RETO(r + 1)}</span>`) + (mejor ? `<br>Tu mejor puntaje de hoy: ${num(mejor)}` : '');
+  $('bPelear').textContent = g ? 'Mejorar mis puntos' : 'Pelear';
+}
+function verReto() { volver = 'inicio'; pintarReto(); ver('reto'); }
+// Si la app quedó abierta y cambió el día, muestra el reto nuevo.
+function alDia() { pintarBotonReto(); pintarCofre(); pintarLlenas(); if (!datos.abre.bReto) $('bReto').style.display = 'none'; else $('bReto').classList.toggle('nuevo', datos.abre.bReto === 1); if ($('reto').classList.contains('si')) pintarReto(); }
+function pintarBotonReto() { const n = P.numeroDia(), g = P.retoGanado(datos, n), r = P.racha(datos, n); $('bReto').style.display = PRAC ? 'none' : ''; $('bReto').className = g ? 'hecho' : ''; $('bReto').innerHTML = `Reto del día<small>${g ? 'Ganado' : r ? `Racha: ${r}` : `+${P.PREMIO_RETO(1)} monedas`}</small>`; }
+function verRopero() { volver = document.querySelector('.capa.si')?.id || 'inicio'; pintarRopero(); ver('vest'); }
+// Si alcanza, la tarjeta se ve como botón y lleva a la lista, con lo que se puede comprar a la vista.
+function ofrecerCompra(dibujo, nombre, texto, precio, ir) {
+  const m = $('meta'); m.classList.add('compra'); m.onclick = ir;
+  m.innerHTML = `${dibujo}<span><b>${nombre}</b>${texto}<br><span class="pago">Ver y comprar <span class="mon">${num(precio)}</span></span></span>`;
+}
+const senalar = q => { const e = document.querySelector(q); if (!e) return; e.classList.add('aca'); e.scrollIntoView({ block: 'center' }); };
+function pintarMeta() {
+  // Si el arma no alcanza para el ring elegido, esa es la meta; si no, la próxima máscara.
+  if (!$('meta')) return;
+  const l = P.armaLista(datos), a = armaDe(l ? l.id : 'guantes'), na = l ? l.nivel : 0;
+  $('meta').onclick = verRopero; $('meta').classList.remove('compra');
+  if (na < Math.max(1, P.RECOMENDADO[datos.ring][datos.dif])) {
+    const c = a.precios[na], f = c - datos.monedas; $('meta').onclick = verArmas; $('meta').style.display = '';
+    if (f <= 0) { ofrecerCompra('<canvas width="168" height="168" aria-hidden="true"></canvas>', a.nombre + (na ? ', nivel ' + (na + 1) : ''), a.textos[na], c, () => { visto('bArmas'); verArmas(); senalar(`[data-sube="${a.id}"]`); }); Final.dibujar($('meta').querySelector('canvas'), a.id); return; }
+    $('meta').innerHTML = `${icono(a.id)}<span><b>Te faltan ${num(f)} para ${a.nombre}${na ? ' nivel ' + (na + 1) : ''}</b>${a.textos[na]}<span class="barra" style="display:block"><i style="width:${Math.min(100, datos.monedas / c * 100)}%"></i></span></span>`; return;
+  }
+  const p = P.proxima(datos); $('meta').style.display = p ? '' : 'none'; if (!p) return; const f = p.precio - datos.monedas;
+  if (f <= 0) return ofrecerCompra(`<img alt="" src="${L.cara(p.id)}">`, 'Máscara ' + p.nombre, p.texto, p.precio, () => { visto('bVest'); verRopero(); senalar(`#ropero [data-id="${p.id}"]`); });
+  $('meta').innerHTML = `<img alt="" src="${L.cara(p.id)}"><span><b>Te faltan ${num(f)} para ${p.nombre}</b>${p.texto}<span class="barra" style="display:block"><i style="width:0"></i></span></span>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const i = $('meta')?.querySelector('i'); if (i) i.style.width = Math.min(100, datos.monedas / p.precio * 100) + '%'; }));
+}
+const TONO = ['#17938f', '#6b49c4', '#c4532d'], OSCURO = ['#0d5f66', '#3d2486', '#7d2a17'];
+const EST = 'M12 2l3 7 7.500 .6-5.700 4.900 1.800 7.300L12 17.800 5.400 21.800l1.800-7.300L1.500 9.600 9 9z';
+const estrellas = (n, de = 3, nueva = 0) => Array.from({ length: de }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? 'si' : ''} ${i + 1 === nueva ? 'nueva' : ''}"><path d="${EST}"/></svg>`).join('');
+// Cada ring tiene tres dificultades; vencer al jefe en una da su estrella y abre la siguiente.
+function pintarDifs() {
+  const g = datos.estrellas[datos.ring], mx = P.difMax(datos, datos.ring);
+  $('difs').innerHTML = [0, 1, 2].map(v => `<button class="${v > mx ? 'no' : ''} ${v === datos.dif ? 'uso' : ''}" data-v="${v}" aria-pressed="${v === datos.dif}" aria-label="Dificultad ${v + 1}${v > mx ? ', cerrada' : v < g ? ', estrella ganada' : ''}"><span class="est">${estrellas(v < g ? v + 1 : 0, v + 1)}</span>${v > mx ? 'Cerrada' : ['Normal', 'Difícil', 'Leyenda'][v]}</button>`).join('');
+  $('difs').querySelectorAll('button').forEach(b => b.onclick = () => { const v = +b.dataset.v; if (v > P.difMax(datos, datos.ring)) return avisar(`Vence a ${C.TIPOS[C.RINGS[datos.ring].jefe].nombre} en ${['', 'Normal', 'Difícil'][v]} para abrirla`); datos.dif = v; guardar(); pintarDifs(); pintarPide(); $('difs').children[v].focus({ preventScroll: true }); });
+}
+function pintarRings() {
+  pintarDifs();
+  $('rings').innerHTML = C.RINGS.map((g, i) => { const a = i <= datos.abierto; return `<button class="${a ? '' : 'no'} ${a && i === datos.ring ? 'uso' : ''}" style="--c:${TONO[i]}" data-i="${i}" aria-pressed="${i === datos.ring}" aria-label="${g.nombre}${a ? `, ${datos.estrellas[i]} de 3 estrellas` : ', cerrado'}"><img alt="" src="${L.cara(g.jefe)}">${a ? `${g.nombre}<span class="est">${estrellas(datos.estrellas[i])}</span>` : 'Cerrado'}</button>`; }).join('');
+  $('rings').querySelectorAll('button').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (i > datos.abierto) return avisar(`Vence a ${C.TIPOS[C.RINGS[i - 1].jefe].nombre} para abrir ${C.RINGS[i].nombre}`); datos.ring = i; datos.dif = Math.min(datos.dif, P.difMax(datos, i)); guardar(); s.anillo = i; s.es = Dibujo.elenco(i); pintarRings(); pintarPide(); $('rings').children[i].focus({ preventScroll: true }); });
+}
+// El menú se abre de a poco: 1 es recién abierto, 2 ya visto. Lo abierto no se vuelve a cerrar.
+const ICV = '<svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>', COFRE = 80, hoyTexto = () => { const h = new Date(); return [h.getFullYear(), h.getMonth() + 1, h.getDate()].join('-'); };
+// Un cofre por día. Aparece desde la segunda pelea.
+function pintarCofre() {
+  const b = $('bCofre'), hay = !PRAC && datos.peleas >= 2 && datos.cofre !== hoyTexto() && Video.disponible(); b.style.display = hay ? '' : 'none';
+  if (hay) b.innerHTML = `<svg class="cof" viewBox="0 0 38 34" aria-hidden="true"><path d="M3 14C3 5 9 3 13 3h12c4 0 10 2 10 11v16H3z" fill="#a8502a" stroke="#210a2e" stroke-width="3" stroke-linejoin="round"/><path d="M3 16h32M11 4v26M27 4v26" stroke="#210a2e" stroke-width="2.500"/><path d="M15 12h8v9h-8z" fill="#ffe14a" stroke="#210a2e" stroke-width="2.500"/></svg><span>Cofre del día<br><span class="mon">+${COFRE}</span> con video</span>`;
+}
+// Pone en pausa el sonido durante el video y entrega el premio solo si se vio entero.
+function verVideo(premio, dar) { Sonido.dormir(); Video.ver(premio, ok => { Sonido.despierta(); if (ok) dar(); }); }
+function abrirMenu() {
+  pintarCofre(); pintarLlenas();
+  const a = datos.abre, si = (k, v) => { if (v && !a[k]) a[k] = 1; };
+  si('bReto', datos.peleas >= 1); si('bRetos', datos.peleas >= 2); si('bAlbum', datos.peleas >= 2); si('bArmas', Object.keys(datos.armas).length || datos.monedas >= P.ARMAS[0].precios[0]); si('bVest', datos.mascaras.length > 1 || (P.proxima(datos) && datos.monedas >= P.proxima(datos).precio)); guardar();
+  let n = 0; for (const k of ['bArmas', 'bVest', 'bRetos', 'bAlbum']) { $(k).style.display = a[k] || PRAC ? '' : 'none'; $(k).classList.toggle('nuevo', a[k] === 1); n += !!(a[k] || PRAC); }
+  if (!a.bReto) $('bReto').style.display = 'none'; $('bReto').classList.toggle('nuevo', a.bReto === 1); $('bReto').parentNode.classList.toggle('solo', !a.bReto || !!PRAC);
+  $('bArmas').parentNode.className = 'tres t' + n; $('bArmas').parentNode.style.display = n ? '' : 'none'; $('difs').style.display = datos.estrellas.some(Boolean) || PRAC ? '' : 'none';
+}
+const visto = k => { if (datos.abre[k] === 1) { datos.abre[k] = 2; guardar(); } };
+function portada() { cobrar(); contarPelea(false); document.body.classList.remove('guia'); if (PRAC) datos.ring = PRAC.anillo; pintarRings(); s = C.crear(7, { anillo: datos.ring }); s.ev.length = 0; s.cola = []; s.es = Dibujo.elenco(datos.ring); s.j.x = 180; s.j.y = 232; s.portada = true; s.mascara = P.mascara(datos).id; Dibujo.limpiar(); hudAnt = bolsaAnt = ''; $('mon').style.display = 'none'; $('vidas').innerHTML = $('ronda').textContent = ''; $('puntos').textContent = ''; $('record').textContent = datos.record ? `Récord: ${num(datos.record)} puntos` : ''; pintarPide(); pintarBotonReto(); abrirMenu(); ver('inicio'); }
+
+// Guía: la primera vez sigue directo a la primera pelea; desde la pausa vuelve a la pelea que estaba en curso.
+let previa = null, gAnt = '';
+function guiar(vuelve) {
+  previa = vuelve ? s : null; const m = s && s.mascara || P.mascara(datos).id; Sonido.iniciar(datos.sonido); s = Guia.crear(); s.mascara = m; Dibujo.limpiar(); hudAnt = bolsaAnt = actAnt = gAnt = ''; bolsaN = 0; usa = -1; ap = lanza = espera = null; vivo = true; document.body.classList.add('guia'); ver(null); pintarGuia();
+}
+function pintarGuia() {
+  const d = ap && vivo ? rumbo() : null, m = Guia.texto(s, d), k = m + s.guia.paso; $('bolsa').classList.toggle('hay', s.j.bolsa.length > 0); if (k === gAnt) return; gAnt = k;
+  $('gT').innerHTML = m; $('gP').innerHTML = Guia.PASOS.map((_, i) => `<i class="${i < s.guia.paso ? 'si' : ''}"></i>`).join('');
+}
+function dejarGuia(completa) {
+  document.body.classList.remove('guia'); $('bolsa').classList.remove('hay'); if (!datos.guia) { datos.guia = 1; if (completa) datos.tuto = 4; guardar(); }
+  if (previa) { s = previa; previa = null; Dibujo.limpiar(); hudAnt = bolsaAnt = actAnt = ''; vivo = false; ap = lanza = espera = null; hud(); $('bolsa').classList.remove('si'); verPausa(); } else empezar(false);
+}
+const verPausa = () => { $('bDejar').style.display = s.guia ? 'none' : ''; $('bComo').textContent = s.guia ? 'Saltar la guía' : 'Cómo se juega'; ver('pausa'); };
+function empezar(reto) {
+  Sonido.iniciar(datos.sonido); if (s && !s.portada) { cobrar(); contarPelea(false); } const m = P.mascara(datos), ring = PRAC ? PRAC.anillo : datos.ring; s = reto ? C.crear(1, P.retoDe(P.numeroDia()).op) : C.crear(Date.now() % 1e9, { ...m.op, anillo: ring, vuelta: datos.dif, arma: P.armaLista(datos) }); s.mascara = m.id; figus = []; paginas = []; s.paga = reto || PRAC || P.llenas(datos, hoyTexto()) ? 1 : P.RESTO; hechos = []; ganado = { piso: 0, dia: 0 }; Dibujo.limpiar(); hudAnt = bolsaAnt = ''; usa = -1; vivo = true; ap = lanza = espera = null; ver(null);
+  const desde = PRAC ? PRAC.ronda : 0; if (PRAC && desde) s.j.bolsa = ['bomba', 'doble'];
+  // En los rings avanzados también se elige poder antes de la primera ronda.
+  if (!reto && (ring || desde)) { s.ronda = desde - 1; s.ev.length = 0; ofrecer(); }
+}
+function ofrecer() {
+  vivo = false; ap = null; cobrar();
+  const o = C.opciones(s); if (!o.length) { C.elegir(s, null); vivo = true; return; }
+  $('cartas').innerHTML = o.map(p => `<button class="carta" data-id="${p.id}"><svg class="i" viewBox="0 0 24 24"><path d="${ICO[p.id]}"/></svg><span><b>${p.nombre}</b>${p.texto}</span></button>`).join('');
+  const v = C.siguiente(s), rv = C.rondas({ ...s, ...v })[v.ronda], nt = C.TIPOS[rv.nuevo]; $('pViene').innerHTML = `Vale solo para la ronda ${v.ronda + 1}: <b>${rv.nombre}</b>.`;
+  $('nuevo').innerHTML = nt ? `<img alt="" src="${L.cara(rv.nuevo)}"><span><b>${nt.jefe ? nt.nombre : 'Rival nuevo: ' + nt.nombre}</b>${nt.aviso}</span>` : '';
+  ver('poder'); const abre = performance.now();
+  $('cartas').querySelectorAll('button').forEach(b => b.onclick = () => { if (performance.now() - abre < 450) return; Sonido.toca('poder'); C.elegir(s, b.dataset.id); vivo = true; ver(null); });
+}
+// Cierre: primero se anota todo lo ganado y después se arma el festejo, así salir a mitad no pierde nada.
+const DIF = ['Normal', 'Difícil', 'Leyenda'], ORDINAL = ['Primera', 'Segunda', 'Tercera'], en = (d, h) => `<div class="entra" style="--d:${d}">${h}</div>`, mon = n => `<span class="mon">${num(n)}</span>`;
+function cerrar(gano) {
+  vivo = false; ap = null; doble = 0; cierra = true; $('avisos').textContent = ''; const n = s.dia && s.dia.semilla, reto = s.dia ? P.retoDe(n) : null, tipoJefe = reto ? reto.jefe : C.RINGS[s.anillo].jefe, jefe = C.TIPOS[tipoJefe].nombre, ring = C.RINGS[s.anillo].nombre, filas = [], linea = (t, v) => { if (v) filas.push([t, v]); };
+  let estrella = 0, abre = false, nuevas = [], nota = `${num(s.puntos)} puntos, ${s.mejorCombo} ${s.mejorCombo === 1 ? 'golpe seguido' : 'golpes seguidos'}`, premio = 0, lugar = '';
+  if (reto) { cobrar(); const k = P.anotarReto(datos, n, gano, s.puntos); premio = k.premio; if (k.nuevo) nota += '<br><b>Tu mejor puntaje de hoy</b>'; else if (P.mejorHoy(datos, n)) nota += `<br>Tu mejor puntaje de hoy: ${num(P.mejorHoy(datos, n))}`; }
+  else if (!PRAC) {
+    if (s.puntos > datos.record) nota += '<br><b>¡Nuevo récord!</b>'; datos.record = Math.max(datos.record, s.puntos); datos.ronda = Math.max(datos.ronda, s.st.ronda + 1);
+    if (gano) { abre = s.anillo < 2 && datos.abierto <= s.anillo; if (abre) datos.abierto = s.anillo + 1; estrella = P.ganarEstrella(datos, s.anillo, s.vuelta); s.destino = P.destino(datos, s.anillo, s.vuelta); if (s.destino) { datos.ring = s.destino.anillo; datos.dif = s.destino.vuelta; } datos.vencidos = Math.max(datos.vencidos, s.anillo + 1); nuevas = P.ganarArmas(datos, datos.vencidos); }
+    cobrar();
+  }
+  if (!PRAC && !s.revivio) datos.peleas++; contarPelea(true);
+  if (!PRAC) { const h = new Date(), dia = [h.getFullYear(), h.getMonth() + 1, h.getDate()].join('-'); linea(s.paga < 1 ? 'En el ring (un tercio)' : 'En el ring', P.pago(s) - ganado.piso); ganado.piso = P.pago(s); linea('Reto del día', premio); linea('Estrella nueva', estrella); linea(hechos.length === 1 ? '1 desafío cumplido' : `${hechos.length} desafíos cumplidos`, hechos.reduce((a, x) => a + x.premio, 0)); for (const p of paginas) { linea(`Página de ${p.nombre}`, p.premio); if (p.mascara) nota += '<br><b>¡Ganaste la máscara Eterna!</b>'; } if (figus.length) nota += `<br><b>${figus.length === 1 ? `Figurita nueva: ${rival(figus[0].tipo)}` : `${figus.length} figuritas nuevas`}</b>`; figus = []; paginas = []; cierra = false; if (datos.dia !== dia) { datos.dia = dia; datos.monedas += P.PRIMERA; linea('Primera pelea del día', P.PRIMERA); } hechos = []; guardar(); }
+  const total = filas.reduce((a, f) => a + f[1], 0), yo = s.mascara, puede = !gano && !reto && !PRAC && !s.revivio && s.ronda >= 1 && Video.disponible(), inicio = d => `<button class="txt entra" style="--d:${d}" data-a="inicio">Volver al inicio</button>`, pasos = [];
+  if (gano) {
+    const sig = C.siguiente(s); if (!reto) lugar = `${C.RINGS[sig.anillo].nombre}${sig.vuelta ? ' en ' + (DIF[sig.vuelta] || `nivel ${sig.vuelta + 1}`) : ''}`; const todas = !reto && !PRAC && !s.destino, r = reto ? P.racha(datos, n) : 0;
+    const dice = reto ? (premio ? `Racha de <b>${r} ${r === 1 ? 'día' : 'días'}</b>. Mañana ganas ${mon(P.PREMIO_RETO(r + 1))}` : '') : PRAC ? '' : (estrella ? `${ORDINAL[Math.min(2, s.vuelta)]} estrella: <b>${mon(estrella)}</b>` : '') + (abre ? `<br>¡Abriste <b>${C.RINGS[s.anillo + 1].nombre}</b>!` : '') + (todas && estrella ? '<br>¡Tienes las <b>nueve estrellas</b>!' : '');
+    const g0 = datos.estrellas[s.anillo]; pasos.push({ tipo: 'jefe', titulo: `¡${jefe} cayó!`, sub: reto ? 'Reto del día' : `${ring}, ${DIF[s.vuelta] || `nivel ${s.vuelta + 1}`}`, fondo: [TONO[s.anillo], OSCURO[s.anillo]], jefe: tipoJefe, yo, ...(reto || PRAC ? {} : { estrellas: g0, nueva: estrella ? g0 : 0 }), abajo: (dice ? `<p class="entra" style="--d:1.1">${dice.replace(/^<br>/, '')}</p>` : '') + '<button class="ppal entra" style="--d:1.2" data-a="sigue">Continuar</button>' });
+    for (const a of nuevas) {
+      // Si ya llevas un arma mejorada, lo recomendado es guardar la nueva.
+      const act = P.armaLista(datos), mejor = act && act.id !== a.id && act.nivel > 1, tengo = P.ARMAS.filter(x => P.nivelArma(datos, x.id)).length;
+      const usa = `<button class="ppal ${mejor ? 'sec-g' : 'oro'} entra" style="--d:${mejor ? 1.1 : 1}" data-a="sigue" data-usa="${a.id}">Usarla</button>`, guarda = `<button class="${mejor ? 'ppal oro' : 'txt'} entra" style="--d:${mejor ? 1 : 1.1}" data-a="sigue">${act ? `Seguir con ${armaDe(act.id).nombre}` : ''}</button>`;
+      pasos.push({ tipo: 'arma', titulo: '¡Arma nueva!', fondo: ['#ff2e74', '#a8093f'], arma: a.id, abajo: en(.5, `<div class="nom">${a.nombre}</div>`) + `<p class="entra" style="--d:.65">${a.textos[0]}</p>` + `<div class="col entra" style="--d:.8">${P.ARMAS.map((_, k) => `<i class="${k < tengo ? 'si' : ''}"></i>`).join('')}<span>${tengo} de ${P.ARMAS.length} armas</span></div>` + (act && act.id !== a.id ? (mejor ? guarda + usa.replace('ppal sec-g', 'txt') : usa + guarda) : usa) });
+    }
+    if (!reto && !PRAC && total && Video.disponible()) { doble = Math.min(P.TOPE, total); }
+    const boton = reto ? '<button class="ppal entra" style="--d:.9" data-a="inicio">Volver al inicio</button><button class="txt entra" style="--d:1" data-a="otra">Mejorar mis puntos</button>' : `<button class="ppal entra" style="--d:.9" data-a="defender">${todas ? 'Defender el título' : `Subir a ${lugar}`}</button>` + (doble ? `<button class="ppal oro vid entra" id="bDoble" style="--d:1" data-a="doble">${ICV}${total > P.TOPE ? 'Sumar' : 'Duplicar'}: ${mon('+' + num(doble))}</button>` : '') + inicio(1.1);
+    pasos.push({ tipo: 'monedas', titulo: PRAC ? 'Práctica' : 'Tu premio', sub: PRAC ? 'No suma récord ni monedas' : '', fondo: ['#6b49c4', '#3d2486'], filas, yo, alMostrar: reto || PRAC ? null : pintarMeta, abajo: (PRAC ? '' : '<div class="mon" id="total">0</div>') + filas.map(([t, v], k) => `<div class="li entra" style="--d:${.2 + k * .35}"><span>${t}</span>${mon(v)}</div>`).join('') + `<p class="entra" style="--d:.7">${nota}</p>` + (reto || PRAC ? '' : '<button id="meta" class="entra" style="--d:.8"></button>') + boton });
+  } else {
+    // Qué tan cerca estuvo: vida del jefe o rivales que quedaban en la ronda.
+    const j = s.es.find(e => C.esJefe(e.tipo)) || (s.avisos.some(a => C.esJefe(a.tipo)) || s.cola.some(C.esJefe) ? { hp: 1, max: 1, lejos: true } : null), faltan = s.es.length + s.avisos.length + s.cola.length, queda = j ? Math.max(.02, j.hp / j.max) : Math.min(1, faltan / s.total), arma = s.arma && s.arma.id === 'guantes' ? s.arma.nivel : 1, golpes = j && !j.lejos ? Math.max(1, Math.ceil(j.hp / arma)) : 0, cerca = queda <= .35;
+    const tipos = [...new Set([...s.es.map(e => e.tipo), ...s.cola])].slice(0, 3);
+    pasos.push({ tipo: 'pierde', titulo: cerca ? '¡Estuviste cerca!' : 'Conteo de tres', sub: j ? `A ${jefe} le quedaba esto` : `Ronda ${s.ronda + 1} de ${C.rondas(s).length}: rivales que faltaban`, fondo: ['#51205f', '#2b0f3a'], queda, jefe: !!j, rivales: j ? [tipoJefe] : tipos.length ? tipos : ['rudo'], yo, alMostrar: reto || PRAC ? null : pintarMeta,
+      abajo: `<p class="entra" style="--d:.7">${j ? (golpes ? `Te faltaron unos <b>${golpes} ${golpes === 1 ? 'golpe' : 'golpes'}</b>` : '') : `Te ${faltan === 1 ? 'faltó' : 'faltaron'} <b>${faltan} ${faltan === 1 ? 'rival' : 'rivales'}</b>`}</p><p class="entra" style="--d:.85">${PRAC ? 'Práctica: no suma récord ni monedas' : `Te llevas ${mon(total)}${s.paga < 1 ? ', el ring pagó un tercio' : ''}<br>${nota}`}</p>${reto || PRAC ? '' : '<button id="meta" class="entra" style="--d:.95"></button>'}${puede ? `<div class="par entra" style="--d:1"><button class="ppal" data-a="otra">Revancha</button><button class="ppal oro vid" data-a="revive">${ICV}<span>Revivir<small>con un video</small></span></button></div>` : `<button class="ppal entra" style="--d:1" data-a="otra">${reto ? 'Intentar otra vez' : 'Revancha'}</button>`}${inicio(1.1)}` });
+  }
+  Final.mostrar(pasos); ver('fin');
+}
+
+// Apuntar. Arrastrar en cualquier parte marca la dirección, así el dedo no tapa la acción.
+// Un toque corto lanza hacia el punto tocado. Volver el dedo al inicio cancela.
+const cv = $('c'), UMBRAL = 10, RADIO = 46;
+let espera = null; // lanzamiento pedido sin aire: sale apenas se pueda
+function rumbo() {
+  const dx = ap.x - ap.x0, dy = ap.y - ap.y0; let d;
+  if (Math.hypot(dx, dy) >= UMBRAL) d = C.uni(dx, dy);
+  else return null;
+  return ap.dedo ? C.ayudar(s, d) : d;
+}
+function mover(e) {
+  ap.x = e.clientX; ap.y = e.clientY; const dx = ap.x - ap.x0, dy = ap.y - ap.y0, l = Math.hypot(dx, dy);
+  if (l >= UMBRAL) ap.movio = true;
+  // El centro sigue al dedo: corregir el rumbo pide siempre un gesto corto.
+  if (l > RADIO) { ap.x0 = ap.x - dx / l * RADIO; ap.y0 = ap.y - dy / l * RADIO; }
+}
+cv.onpointerdown = e => {
+  if (!vivo) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
+  // Un dedo nuevo toma el control: permite alternar pulgares sin perder toques.
+  ap = { id: e.pointerId, dedo: e.pointerType !== 'mouse', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, movio: false, t: performance.now() }; Sonido.despierta();
+};
+cv.onpointermove = e => { if (ap && ap.id === e.pointerId) mover(e); };
+// Deslizar pega, tocar usa el bonus: un toque nunca lanza al luchador.
+function tocar() {
+  const i = s.j.bolsa.indexOf(turno); if (turno && i >= 0) { usa = i; turno = ''; return; }
+  Dibujo.evento({ t: 'aun', x: s.j.x, y: s.j.y, m: s.j.bolsa.length ? 'Todavía no' : 'Desliza para pegar' }, s);
+}
+const soltar = cv.onpointerup = e => {
+  if (!ap || ap.id !== e.pointerId) return; mover(e);
+  if (!ap.movio) { const corto = performance.now() - ap.t < 400; ap = null; if (vivo && corto) tocar(); return; }
+  const d = vivo && rumbo(); ap = null; if (!d) return;
+  if (s.j.aire < 1 && s.j.aire > .7) espera = { d, hasta: performance.now() + 350 }; else { lanza = d; espera = null; }
+  if (datos.tuto < 4 && !s.guia) { datos.tuto++; guardar(); }
+};
+cv.onpointercancel = e => { if (ap && ap.id === e.pointerId) ap = null; };
+for (const t of ['touchstart', 'touchmove']) cv.addEventListener(t, e => e.preventDefault(), { passive: false }); // sin zoom ni desplazamiento
+cv.oncontextmenu = e => e.preventDefault();
+
+// Botones: tocar uno lo usa siempre. Si el dedo se desliza desde un botón, es un golpe y el bonus no se gasta.
+let bt = null; const bo = $('bolsa');
+bo.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-i]'); if (!b || !vivo) return; e.preventDefault(); try { bo.setPointerCapture(e.pointerId); } catch {} bt = { id: e.pointerId, que: s.j.bolsa[+b.dataset.i], x: e.clientX, y: e.clientY }; });
+bo.addEventListener('pointermove', e => {
+  if (ap && ap.id === e.pointerId) return mover(e); if (!bt || bt.id !== e.pointerId || !vivo || Math.hypot(e.clientX - bt.x, e.clientY - bt.y) < UMBRAL) return;
+  ap = { id: bt.id, dedo: e.pointerType !== 'mouse', x0: bt.x, y0: bt.y, x: bt.x, y: bt.y, movio: false, t: 0 }; bt = null; mover(e);
+});
+bo.addEventListener('pointerup', e => { if (ap && ap.id === e.pointerId) return soltar(e); if (!bt || bt.id !== e.pointerId) return; const i = s.j.bolsa.indexOf(bt.que); bt = null; if (vivo && i >= 0) usa = i; });
+bo.addEventListener('pointercancel', e => { bt = null; if (ap && ap.id === e.pointerId) ap = null; });
+$('bolsa').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && vivo && e.detail === 0) usa = +b.dataset.i; });
+addEventListener('keydown', e => { if (vivo && '123'.includes(e.key) && e.key) usa = +e.key - 1; else if (vivo && e.key === ' ' && !e.repeat && e.target === document.body) { e.preventDefault(); tocar(); } });
+
+// Duración de la vibración, en milisegundos. En la app usa el motor del teléfono; en el navegador, lo que haya.
+const PULSO = { golpe: 10, cae: 18, bloqueo: 25, junta: 15, herido: 75, perfecto: 30, bombazo: 130, cae_jefe: 60, revive: 110 }; let finPulso = 0;
+function vibrar(ms) {
+  const a = performance.now(); if (a < finPulso && ms < 40) return; finPulso = a + ms + 25; // los golpes seguidos no se pisan
+  try { if (window.Telefono) Telefono.vibrar(ms); else if (navigator.vibrate) navigator.vibrate(ms); } catch {}
+}
+function bucle(ahora) {
+  const dt = Math.min(.05, (ahora - ultimo) / 1000 || 0); ultimo = ahora;
+  if (vivo) {
+    resto += dt;
+    if (espera && performance.now() > espera.hasta) espera = null;
+    if (espera && s.j.aire >= 1) { lanza = espera.d; espera = null; }
+    while (resto >= 1 / 60 && vivo) {
+      resto -= 1 / 60; C.paso(s, 1 / 60, { apunta: !!(ap && ap.movio), lanza, usa }); lanza = null; usa = -1;
+      for (const e of s.ev) { Dibujo.evento(e, s); Sonido.evento(e, s); if (PULSO[e.t]) vibrar(e.t === 'cae' && C.esJefe(e.tipo) ? 160 : PULSO[e.t]); }
+      if (s.guia) { const evs = s.ev.splice(0); if (Guia.paso(s, 1 / 60, evs)) Sonido.toca('premio'); for (const e of s.ev) Dibujo.evento(e, s); if (s.guia.fin) { s.ev.length = 0; dejarGuia(true); break; } }
+      else if (!datos.rebote && !PRAC && s.ev.some(e => e.t === 'cuerda')) { datos.rebote = 1; avisar('¡Rebotar en las cuerdas pega más fuerte!'); }
+      if (!s.guia && !datos.justo && !PRAC && s.ev.some(e => e.t === 'perfecto')) { datos.justo = 1; avisar('¡Justo a tiempo! Por un momento pegas el doble'); }
+      s.ev.length = 0;
+      if (s.fase !== 'pelea') { const f = s.fase; vivo = false; ap = null; const p = s; setTimeout(() => { if (p !== s) return; f === 'elegir' ? ofrecer() : cerrar(f === 'campeon'); }, f === 'elegir' ? 350 : 1000); }
+    }
+    hud(); if (s.guia && vivo) pintarGuia();
+  }
+  $('bolsa').classList.toggle('si', vivo); $('activo').style.display = vivo ? '' : 'none';
+  if ($('fin').classList.contains('si')) Final.pintar(dt);
+  else Dibujo.pintar(s, dt, { apunta: ap && vivo ? rumbo() : null, dedo: ap && ap.dedo && ap.movio ? ap : null, tuto: datos.tuto < 3 && vivo && !s.guia, pista: s.guia && vivo ? Guia.pista(s) : null, poder: vivo && s.j.bolsa.includes(turno) ? turno : '', calma });
+  Entrada.pintar(dt, s.mascara);
+  Sonido.animo(vivo ? s.combo : 0, vivo);
+  requestAnimationFrame(bucle);
+}
+const icoSon = () => { $('bSon').innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z${datos.sonido ? 'M17 9c1 2 1 4 0 6M20 6c2 4 2 8 0 12' : 'M17 9l5 6M22 9l-5 6'}"/></svg>`; $('bSon').setAttribute('aria-pressed', datos.sonido); };
+const pausar = () => { if (vivo) { vivo = false; ap = null; verPausa(); } };
+$('bJugar').onclick = () => empezar(false); $('bDejar').onclick = () => empezar(!!s.dia);
+$('bReto').onclick = () => { visto('bReto'); verReto(); }; $('bPelear').onclick = () => empezar(true); $('bCerrarD').onclick = portada;
+function revivir() { verVideo('sigues la pelea con una vida', () => { if (!C.revivir(s)) return; hudAnt = bolsaAnt = ''; resto = 0; ap = lanza = espera = null; vivo = true; ver(null); }); }
+function duplicar() { const v = doble; if (!v) return; verVideo(`${num(v)} monedas`, () => { if (!doble) return; doble = 0; datos.monedas += v; guardar(); Final.sumar(v); const b = $('bDoble'); b.disabled = true; b.innerHTML = '¡Monedas sumadas!'; pintarMeta(); }); }
+$('bCofre').onclick = () => verVideo(`${COFRE} monedas`, () => { if (datos.cofre === hoyTexto()) return; datos.cofre = hoyTexto(); datos.monedas += COFRE; guardar(); Sonido.toca('premio'); avisar(`Cofre del día: +${COFRE} monedas`); abrirMenu(); });
+$('vOk').onclick = $('vNo').onclick = () => Video.cerrar();
+const defender = () => { s.arma = P.armaLista(datos); s.j.hp = s.j.max; hudAnt = ''; ofrecer(); };
+Final.iniciar({ suena: k => Sonido.toca(k), vibra: vibrar, usar: id => { datos.arma = id; guardar(); }, accion: a => a === 'revive' ? revivir() : a === 'doble' ? duplicar() : a === 'otra' ? empezar(!!s.dia) : a === 'defender' ? defender() : portada() });
+$('bComo').onclick = () => s.guia ? dejarGuia(false) : guiar(true); $('bSaltar').onclick = () => dejarGuia(false);
+$('bVest').onclick = () => { visto('bVest'); verRopero(); }; $('bArmas').onclick = () => { visto('bArmas'); verArmas(); }; $('bRetos').onclick = () => { visto('bRetos'); verRetos(); }; $('bAlbum').onclick = () => { visto('bAlbum'); verAlbum(); }; $('bCerrarF').onclick = () => portada(); $('bCerrarV').onclick = $('bCerrarA').onclick = $('bCerrarR').onclick = () => { if (volver === 'fin') pintarMeta(); if (volver === 'inicio') portada(); else ver(volver); };
+$('bSeguir').onclick = () => { vivo = true; ver(null); };
+$('bPausa').onclick = pausar; addEventListener('visibilitychange', () => { if (document.hidden) { cobrar(); pausar(); Sonido.dormir(); } else { Sonido.despierta(); alDia(); } });
+$('bSon').onclick = () => { datos.sonido = !datos.sonido; guardar(); icoSon(); Sonido.iniciar(datos.sonido); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('pausa').classList.contains('si') ? $('bSeguir').click() : pausar(); });
+icoSon(); portada(); if (!PRAC) Entrada.mostrar(() => { if (!datos.guia) guiar(false); });
+// La app los llama: atras() devuelve false cuando corresponde salir del juego.
+window.atras = () => {
+  if (Video.abierto) { Video.cerrar(); return true; }
+  if (Entrada.viva) { Entrada.terminar(); return true; }
+  const c = document.querySelector('.capa.si')?.id; if (vivo) pausar(); else if (c === 'pausa') $('bSeguir').click(); else if (c === 'vest') $('bCerrarV').click(); else if (c === 'retos') $('bCerrarR').click(); else if (c === 'armas') $('bCerrarA').click(); else if (c === 'fin' || c === 'reto' || c === 'album') portada(); else if (c === 'inicio') return false;
+  return true;
+};
+window.alSalir = () => { cobrar(); pausar(); Sonido.dormir(); }; window.alVolver = () => { Sonido.despierta(); alDia(); };
+window.prueba = { get s() { return s; }, C, get datos() { return datos; }, pausar, cerrar };
+requestAnimationFrame(bucle);
+}
+</script>
+</body>
+</html>
